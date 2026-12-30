@@ -208,6 +208,18 @@ public static class S1JeaneRuneShopPatch
                 itemIds.Add(pieceId);
         }
 
+        // Saturn-exclusive Darkness Orb (Item ID 180), when restored by PKCore's S1SaturnItemsPatch
+        try
+        {
+            var itemTable = S1::G_item_c_data.item_data_table;
+            if (itemTable != null && itemTable.Length > 180 && itemTable[180] != null)
+            {
+                if (!itemIds.Contains(180))
+                    itemIds.Add(180);
+            }
+        }
+        catch { }
+
         // Sort items for a clean, consistent store presentation
         itemIds.Sort();
         return itemIds.ToArray();
